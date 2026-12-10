@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+  {{- $description := .Description | default .Site.Params.description }}
+  <meta name="description" content="{{ $description }}">
+  <meta name="author" content="{{ .Site.Params.author }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ .Title | default .Site.Title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:type" content="{{ if eq .Section "posts" }}article{{ else }}website{{ end }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@feynmanliang">
+  <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "feed.xml" | relURL }}">
+  <link rel="alternate" type="application/feed+json" title="{{ .Site.Title }}" href="{{ "feed.json" | relURL }}">
+  {{- $style := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+  {{- $syntax := resources.Get "css/syntax.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $syntax.RelPermalink }}" integrity="{{ $syntax.Data.Integrity }}">
+  {{- /* Render before checking the store; home excerpts can contain math too. */}}
+  {{- $content := .Content }}
+  {{- if or (.Store.Get "hasMath") .IsHome }}
+  <link rel="stylesheet" href="{{ printf "vendor/katex/%s/katex.min.css" .Site.Params.katexVersion | relURL }}">
+  {{- end }}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-name" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+    <nav aria-label="Main navigation">
+      <a href="{{ "archive/" | relURL }}">Archive</a>
+      <a href="{{ "about/" | relURL }}">About</a>
+      <a href="{{ "search/" | relURL }}">Search</a>
+      <a href="{{ "feed.xml" | relURL }}">RSS</a>
+    </nav>
+  </header>
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    <p>{{ .Site.Params.author }} · <a href="https://github.com/feynmanliang">GitHub</a> · <a href="https://github.com/feynmanliang/blog">Source</a></p>
+  </footer>
+</body>
+</html>

@@ -1,4 +1,19 @@
-_site
-_cache
+.DS_Store
+public/
+resources/
+.hugo_build.lock
+.cache/
+.tools/
 .direnv/
-node_modules/
+__pycache__/
+
+# Infrastructure credentials and state stay outside Git.
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfplan
+infra/*.tfvars
+infra/*.tfvars.json
+infra/imports.tf
+infra/dns-inventory.json
+infra/crash.log

@@ -1,0 +1,12 @@
+{{- $context := .context -}}
+{{- $options := dict "output" .output "displayMode" (eq $context.Type "block") "strict" "error" -}}
+{{- with try (transform.ToMath $context.Inner $options) -}}
+  {{- with .Err -}}
+    {{- errorf "Math rendering failed at %s: %s" $context.Position . -}}
+  {{- else -}}
+    {{- .Value -}}
+    {{- if eq $.output "htmlAndMathml" -}}
+      {{- $context.Page.Store.Set "hasMath" true -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

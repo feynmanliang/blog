@@ -1,0 +1,21 @@
+{{ define "main" }}
+  <article>
+    <header class="page-heading">
+      <h1>{{ .Title }}</h1>
+      {{ if eq .Section "posts" }}{{ partial "post-meta.html" . }}{{ end }}
+    </header>
+    {{ if and (eq .Section "posts") (gt (len .Fragments.Headings) 0) }}
+      <details class="table-of-contents" open>
+        <summary>Table of contents</summary>
+        {{ .TableOfContents }}
+      </details>
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+    {{ if eq .Section "posts" }}
+      <nav class="post-navigation" aria-label="More posts">
+        {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+        {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+      </nav>
+    {{ end }}
+  </article>
+{{ end }}

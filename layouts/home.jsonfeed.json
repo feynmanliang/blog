@@ -1,0 +1,5 @@
+{{- $items := slice -}}
+{{- range (where .Site.RegularPages "Section" "posts").ByDate.Reverse -}}
+  {{- $items = $items | append (dict "id" .Permalink "url" .Permalink "title" .Title "content_html" .Content "summary" (partial "plain-text.html" .Summary) "date_published" (.Date.Format "2006-01-02T15:04:05Z07:00") "tags" (.Params.tags | default slice)) -}}
+{{- end -}}
+{{- dict "version" "https://jsonfeed.org/version/1.1" "title" .Site.Title "home_page_url" .Site.Home.Permalink "feed_url" ("feed.json" | absURL) "description" .Site.Params.description "language" "en" "authors" (slice (dict "name" .Site.Params.author "url" ("about/" | absURL))) "items" $items | jsonify -}}

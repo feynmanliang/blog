@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (gitignored), or set TF_VAR_cloudflare_zone_id.
+cloudflare_zone_id = "REPLACE_WITH_YOUR_32_CHARACTER_ZONE_ID"
+
+# Optional public value shown in GitHub account Settings > Pages > Add a domain.
+# github_pages_verification_code = "PUBLIC_CHALLENGE_VALUE"

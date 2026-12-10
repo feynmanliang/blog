@@ -1,0 +1,14 @@
+<section class="search" aria-label="Search posts" data-search data-index="{{ "search-index.json" | relURL }}">
+  <form role="search" action="{{ "search/" | relURL }}">
+    <label for="search-query">Search the blog</label>
+    <div class="search-controls">
+      <input id="search-query" name="q" type="search" placeholder="Try algebra, Kubernetes, or math…" autocomplete="off">
+      <button type="submit">Search</button>
+    </div>
+  </form>
+  <p class="search-status muted" role="status" aria-live="polite"></p>
+  <ol class="search-results"></ol>
+  <noscript><p>Search requires JavaScript. You can browse every post in the <a href="{{ "archive/" | relURL }}">archive</a>.</p></noscript>
+</section>
+{{ $search := resources.Get "js/search.mjs" | fingerprint }}
+<script type="module" src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}"></script>

@@ -1,0 +1,1 @@
+{{- partial "math.html" (dict "context" . "output" "mathml") -}}
