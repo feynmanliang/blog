@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <header class="page-heading"><h1>{{ .Title }}</h1></header>
+  <nav class="tag-cloud" aria-label="Browse by topic">
+    {{ range .Site.Taxonomies.tags.Alphabetical }}
+      <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="muted">({{ .Count }})</span></a>
+    {{ end }}
+  </nav>
+  {{ partial "archive.html" (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{ end }}

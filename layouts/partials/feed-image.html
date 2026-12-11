@@ -1,0 +1,18 @@
+{{- $image := resources.Get (strings.TrimPrefix "/" .Destination) -}}
+{{- if not $image }}{{ $image = .Page.Resources.Get .Destination }}{{ end -}}
+{{- if and $image (reflect.IsImageResourceWithMeta $image) -}}
+  {{- $width := math.Min (.Page.Params.imageWidth | default 720) $image.Width | int -}}
+  {{- $height := math.Round (mul (float $image.Height) (div (float $width) (float $image.Width))) | int -}}
+  <img src="{{ $image.Permalink }}" alt="{{ .PlainText }}" width="{{ $width }}" height="{{ $height }}" style="max-width:100%;height:auto"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- else if $image -}}
+  <img src="{{ $image.Permalink }}" alt="{{ .PlainText }}" style="max-width:100%;height:auto"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- else -}}
+  {{- $source := .Destination -}}
+  {{- $url := urls.Parse $source -}}
+  {{- if not (or $url.IsAbs $url.Host) -}}
+    {{- errorf "Missing local image %q in %s" .Destination .Page.File.Path -}}
+  {{- else if not $url.IsAbs -}}
+    {{- $source = (urls.Parse .Page.Permalink).ResolveReference $url -}}
+  {{- end -}}
+  <img src="{{ $source }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

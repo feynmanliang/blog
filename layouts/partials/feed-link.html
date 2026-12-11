@@ -1,0 +1,10 @@
+{{- $href := .Destination -}}
+{{- $destination := urls.Parse $href -}}
+{{- if not $destination.IsAbs -}}
+  {{- if and (strings.HasPrefix $href "/") (not (strings.HasPrefix $href "//")) -}}
+    {{- $href = strings.TrimPrefix "/" $href | absURL -}}
+  {{- else -}}
+    {{- $href = (urls.Parse .Page.Permalink).ResolveReference $destination -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

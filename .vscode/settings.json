@@ -1,4 +1,6 @@
 {
-    "deno.enable": true,
-    "deno.config": "deno.json"
+    "files.associations": {
+        "*.tf": "terraform",
+        "*.tftest.hcl": "terraform"
+    }
 }

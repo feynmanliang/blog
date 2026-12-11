@@ -1,0 +1,72 @@
+baseURL = 'https://feynmanliang.com/'
+locale = 'en-US'
+title = 'feynmanliang.com'
+timeZone = 'America/Los_Angeles'
+enableRobotsTXT = true
+summaryLength = 60
+
+[params]
+  description = 'Random writings'
+  author = 'Feynman Liang'
+  welcome = 'Hello, curious creators.'
+  katexVersion = '0.18.4'
+
+[taxonomies]
+  tag = 'tags'
+
+[permalinks.term]
+  tags = '/archive/:slug/'
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSONFeed', 'SearchIndex']
+  section = ['HTML']
+  taxonomy = ['HTML']
+  term = ['HTML']
+
+[outputFormats.RSS]
+  baseName = 'feed'
+
+[outputFormats.JSONFeed]
+  mediaType = 'application/json'
+  baseName = 'feed'
+  isPlainText = true
+
+[outputFormats.SearchIndex]
+  mediaType = 'application/json'
+  baseName = 'search-index'
+  isPlainText = true
+  notAlternative = true
+
+[markup]
+  [markup.goldmark.renderer]
+    # Existing authored posts use HTML such as <s> in the Ghost tutorial.
+    unsafe = true
+  [markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['\[', '\]'], ['$$', '$$']]
+      inline = [['\(', '\)'], ['$', '$']]
+  [markup.highlight]
+    noClasses = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+
+# Keep original /img/ URLs while also making the images available to Hugo's
+# image pipeline. There is only one copy of each source image in the repo.
+[module]
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+  [[module.mounts]]
+    source = 'img'
+    target = 'assets/img'
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
+  [[module.mounts]]
+    source = 'img'
+    target = 'static/img'
+
+[caches.images]
+  dir = ':cacheDir/images'

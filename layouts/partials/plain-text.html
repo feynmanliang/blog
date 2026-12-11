@@ -1,0 +1,9 @@
+{{- /* KaTeX emits both MathML (including the source annotation) and visual HTML.
+      Retain one representation in plain-text search/feed summaries. */ -}}
+{{- $text := . -}}
+{{- if strings.Contains $text "katex-html" -}}
+  {{- $text = $text | replaceRE "(?s)<math(?:\\s[^>]*)?>.*?</math>" "" -}}
+{{- else -}}
+  {{- $text = $text | replaceRE "(?s)<annotation(?:\\s[^>]*)?>.*?</annotation>" "" -}}
+{{- end -}}
+{{- return ($text | plainify | htmlUnescape) -}}

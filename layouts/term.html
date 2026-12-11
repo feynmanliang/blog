@@ -1,0 +1,5 @@
+{{ define "main" }}
+  <header class="page-heading"><p class="eyebrow">Posts tagged</p><h1>{{ .Title }}</h1></header>
+  {{ partial "archive.html" .Pages.ByDate.Reverse }}
+  <p><a href="{{ "archive/" | relURL }}">All topics and posts →</a></p>
+{{ end }}

@@ -1,0 +1,5 @@
+{{ define "main" }}
+  <header class="page-heading"><h1>{{ .Title }}</h1></header>
+  {{ .Content }}
+  {{ partial "archive.html" .Pages.ByDate.Reverse }}
+{{ end }}
